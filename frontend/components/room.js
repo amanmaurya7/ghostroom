@@ -40,6 +40,12 @@ async function init() {
 
   lucide.createIcons();
 
+  // Default sidebar to hidden on mobile
+  if (S.isMobile) {
+    S.sidebarOpen = false;
+    document.getElementById('sidebar').classList.add('hide');
+  }
+
   const stream = await S.rtc.getLocalStream();
   addLocalTile(stream);
 
@@ -488,6 +494,19 @@ function toggleSidebar() {
   S.sidebarOpen = !S.sidebarOpen;
   document.getElementById('sidebar').classList.toggle('hide', !S.sidebarOpen);
   document.getElementById('btn-sidebar').classList.toggle('on', S.sidebarOpen);
+}
+
+// Close sidebar on mobile when clicking outside (on video area)
+if (/iPhone|iPad|Android/i.test(navigator.userAgent)) {
+  document.addEventListener('click', e => {
+    const sidebar = document.getElementById('sidebar');
+    const sidebarBtn = document.getElementById('btn-sidebar');
+    if (S.sidebarOpen && !sidebar.contains(e.target) && !sidebarBtn.contains(e.target)) {
+      S.sidebarOpen = false;
+      sidebar.classList.add('hide');
+      sidebarBtn.classList.remove('on');
+    }
+  });
 }
 
 function leaveRoom() {

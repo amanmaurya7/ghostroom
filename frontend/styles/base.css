@@ -91,6 +91,41 @@ select.input option { background: var(--surface2); }
 .dot-live { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: dot-pulse 1.6s ease-in-out infinite; }
 @keyframes dot-pulse { 0%,100%{opacity:1} 50%{opacity:.25} }
 
+/* ─── RESPONSIVE: TABLETS ─── */
+@media (max-width: 1024px) {
+  .modal { max-width: 380px; }
+}
+
+/* ─── RESPONSIVE: MOBILE ─── */
 @media (max-width: 640px) {
-  .modal { padding: 20px; }
+  body { font-size: 14px; }
+  .input { padding: 13px 14px; font-size: 15px; /* larger touch target */ }
+  .btn { padding: 13px 20px; font-size: 15px; }
+  .btn-lg { padding: 15px 28px; font-size: 16px; }
+  .modal-overlay { padding: 12px; align-items: flex-end; }
+  .modal { padding: 22px 18px; border-radius: 20px 20px 6px 6px; max-width: 100%; animation: modal-slide-up .25s ease; }
+  .modal-sm { max-width: 100%; }
+  .modal h2 { font-size: 20px; }
+  .modal h3 { font-size: 16px; }
+  .modal-sub { font-size: 13px; margin-bottom: 16px; }
+  .modal label { font-size: 11px; }
+  .toggle { width: 48px; height: 28px; }
+  .toggle-track::before { width: 22px; height: 22px; }
+  .toggle input:checked ~ .toggle-track::before { transform: translateX(20px); }
+  .toggle-row { padding: 14px 0; }
+  .toggle-row .info span { font-size: 15px; }
+  .toggle-row .info small { font-size: 12px; }
+  @keyframes modal-slide-up { from { opacity:0; transform: translateY(40px); } to { opacity:1; transform: translateY(0); } }
+}
+
+/* ─── RESPONSIVE: VERY SMALL ─── */
+@media (max-width: 380px) {
+  .btn { padding: 12px 16px; font-size: 14px; gap: 5px; }
+  .btn-lg { padding: 14px 22px; font-size: 15px; }
+  .modal { padding: 18px 14px; }
+}
+
+/* Safe area for notched devices */
+@supports (padding: env(safe-area-inset-bottom)) {
+  body { padding-bottom: env(safe-area-inset-bottom); }
 }
