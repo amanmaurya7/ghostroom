@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GhostRoom — In Call</title>
+  <link rel="stylesheet" href="../styles/base.css" />
+  <link rel="stylesheet" href="../styles/room.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="room-header">
+    <div class="room-header-left">
+      <div class="logo-sm">GhostRoom</div>
+      <div class="room-info">
+        <span class="room-code-display" id="room-code-display">------</span>
+        <button class="copy-btn" onclick="copyRoomCode()" title="Copy room code">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+          </svg>
+        </button>
+        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+      </div>
+    </div>
+    <div class="room-header-center">
+      <div class="timer-display" id="timer-display" style="display:none">
+        <span>💣</span> <span id="timer-text">--:--</span>
+      </div>
+    </div>
+    <div class="room-header-right">
+      <div class="vibe-display" title="Room vibe score">
+        <span>✨</span>
+        <span id="vibe-avg">--</span>
+      </div>
+      <div class="participants-count">
+        <span>👥</span>
+        <span id="participants-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <main class="room-main">
+
+    <!-- VIDEO GRID -->
+    <div class="video-area" id="video-area">
+      <div class="video-grid" id="video-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- SIDEBAR (chat + features) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-tabs">
+        <button class="tab-btn active" data-tab="chat" onclick="switchTab('chat')">Chat</button>
+        <button class="tab-btn" data-tab="features" onclick="switchTab('features')">Features</button>
+        <button class="tab-btn" data-tab="bingo" onclick="switchTab('bingo')">Bingo</button>
+      </div>
+
+      <!-- CHAT TAB -->
+      <div class="tab-content active" id="tab-chat">
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="Message..." maxlength="500"
+            onkeydown="if(event.key==='Enter' && !event.shiftKey) { sendChat(); event.preventDefault(); }" />
+          <button onclick="sendChat()">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- FEATURES TAB -->
+      <div class="tab-content" id="tab-features">
+        <div class="feature-section">
+          <h4>Vibe Meter</h4>
+          <p>Rate this call anonymously</p>
+          <div class="vibe-stars" id="vibe-stars">
+            <span onclick="rateVibe(1)">⭐</span>
+            <span onclick="rateVibe(2)">⭐</span>
+            <span onclick="rateVibe(3)">⭐</span>
+            <span onclick="rateVibe(4)">⭐</span>
+            <span onclick="rateVibe(5)">⭐</span>
+          </div>
+          <div class="vibe-bar-wrap">
+            <div class="vibe-bar" id="vibe-bar" style="width:0%"></div>
+          </div>
+          <small id="vibe-label">No votes yet</small>
+        </div>
+
+        <div class="feature-section">
+          <h4>Anonymous Poll</h4>
+          <div id="poll-area">
+            <input type="text" id="poll-question" placeholder="Poll question..." />
+            <input type="text" id="poll-opt1" placeholder="Option 1" />
+            <input type="text" id="poll-opt2" placeholder="Option 2" />
+            <input type="text" id="poll-opt3" placeholder="Option 3 (optional)" />
+            <button class="feat-btn" onclick="createPoll()">Launch Poll</button>
+          </div>
+          <div id="poll-results" style="display:none"></div>
+        </div>
+
+        <div class="feature-section">
+          <h4>Roles Roulette</h4>
+          <p>Randomly assign roles to all</p>
+          <button class="feat-btn" onclick="spinRoles()">🎲 Spin Roles</button>
+        </div>
+
+        <div class="feature-section">
+          <h4>Whisper</h4>
+          <p>Click any participant tile to whisper them</p>
+          <small style="color:var(--muted)">Only they will see it</small>
+        </div>
+
+        <div class="feature-section" id="chaos-section" style="display:none">
+          <h4>Chaos Mode</h4>
+          <button class="feat-btn chaos-btn" onclick="triggerChaos()">💥 TRIGGER CHAOS</button>
+        </div>
+      </div>
+
+      <!-- BINGO TAB -->
+      <div class="tab-content" id="tab-bingo">
+        <h4 style="margin-bottom:8px">Call Bingo</h4>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Cross off meeting clichés. First to bingo wins!</p>
+        <div class="bingo-grid" id="bingo-grid"></div>
+        <div id="bingo-status" class="bingo-status"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- CONTROLS BAR -->
+  <footer class="controls-bar">
+    <div class="controls-left">
+      <div class="my-identity" id="my-identity">
+        <div class="my-avatar" id="my-avatar">?</div>
+        <span id="my-name">Connecting...</span>
+      </div>
+    </div>
+    <div class="controls-center">
+      <button class="ctrl-btn" id="btn-mic" onclick="toggleMic()" title="Toggle mic">
+        <span id="mic-icon">🎤</span>
+      </button>
+      <button class="ctrl-btn" id="btn-cam" onclick="toggleCamera()" title="Toggle camera">
+        <span id="cam-icon">📹</span>
+      </button>
+      <button class="ctrl-btn" id="btn-screen" onclick="toggleScreenShare()" title="Share screen">
+        🖥️
+      </button>
+      <button class="ctrl-btn" id="btn-voice" onclick="toggleVoiceMorph()" title="Voice morph">
+        🎭
+      </button>
+      <button class="ctrl-btn" id="btn-hand" onclick="toggleHand()" title="Raise hand">
+        ✋
+      </button>
+      <button class="ctrl-btn reaction-btn" onclick="toggleReactionPicker()" title="Reactions">
+        😄
+      </button>
+      <button class="ctrl-btn sidebar-btn" onclick="toggleSidebar()" title="Chat">
+        💬
+      </button>
+      <button class="ctrl-btn danger" onclick="leaveRoom()" title="Leave room">
+        📵
+      </button>
+    </div>
+    <div class="controls-right">
+      <button class="ctrl-btn small" onclick="toggleSidebar()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- REACTION PICKER -->
+  <div class="reaction-picker" id="reaction-picker" style="display:none">
+    <button onclick="sendReaction('👍')">👍</button>
+    <button onclick="sendReaction('❤️')">❤️</button>
+    <button onclick="sendReaction('😂')">😂</button>
+    <button onclick="sendReaction('🔥')">🔥</button>
+    <button onclick="sendReaction('👀')">👀</button>
+    <button onclick="sendReaction('💀')">💀</button>
+    <button class="bomb-btn" onclick="sendReactionBomb('🔥')" title="Bomb!">💣 BOMB</button>
+  </div>
+
+  <!-- SILENCE PROMPT OVERLAY -->
+  <div class="silence-overlay" id="silence-overlay" style="display:none">
+    <div class="silence-card">
+      <div class="silence-icon">🤖</div>
+      <div class="silence-label">AI Silence Breaker</div>
+      <div class="silence-prompt" id="silence-prompt"></div>
+      <button onclick="document.getElementById('silence-overlay').style.display='none'">Dismiss</button>
+    </div>
+  </div>
+
+  <!-- REACTION BOMB OVERLAY -->
+  <div class="bomb-overlay" id="bomb-overlay" style="display:none;pointer-events:none"></div>
+
+  <!-- VOICE MORPH MODAL -->
+  <div class="modal-overlay" id="voice-modal">
+    <div class="modal small-modal">
+      <button class="modal-close" onclick="document.getElementById('voice-modal').classList.remove('open')">✕</button>
+      <h3>Voice Morpher</h3>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:16px">Changes pitch in your audio stream</p>
+      <div class="voice-options">
+        <button class="voice-opt active" onclick="setVoice('normal')" data-voice="normal">🎙️ Normal</button>
+        <button class="voice-opt" onclick="setVoice('robot')" data-voice="robot">🤖 Robot</button>
+        <button class="voice-opt" onclick="setVoice('deep')" data-voice="deep">👹 Deep</button>
+        <button class="voice-opt" onclick="setVoice('chipmunk')" data-voice="chipmunk">🐿️ Chipmunk</button>
+        <button class="voice-opt" onclick="setVoice('whisper')" data-voice="whisper">🤫 Whisper</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHISPER MODAL -->
+  <div class="modal-overlay" id="whisper-modal">
+    <div class="modal small-modal">
+      <button class="modal-close" onclick="document.getElementById('whisper-modal').classList.remove('open')">✕</button>
+      <h3>Whisper to <span id="whisper-target-name"></span></h3>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:14px">Only they will see this message</p>
+      <input type="text" id="whisper-input" placeholder="Your secret message..." maxlength="200"
+        onkeydown="if(event.key==='Enter') sendWhisper()" />
+      <button class="btn-primary btn-full" style="margin-top:12px" onclick="sendWhisper()">
+        Send Whisper 🤫
+      </button>
+    </div>
+  </div>
+
+  <!-- ROLES OVERLAY -->
+  <div class="roles-overlay" id="roles-overlay" style="display:none">
+    <div class="roles-card">
+      <h3>🎲 Roles Assigned!</h3>
+      <div id="roles-list"></div>
+      <button onclick="document.getElementById('roles-overlay').style.display='none'">Got it!</button>
+    </div>
+  </div>
+
+  <!-- BINGO WIN OVERLAY -->
+  <div class="win-overlay" id="win-overlay" style="display:none">
+    <div class="win-card">
+      <div class="win-emoji">🎉</div>
+      <h2>BINGO!</h2>
+      <p id="win-message"></p>
+      <button onclick="document.getElementById('win-overlay').style.display='none'">Nice!</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+  <script src="../components/webrtc.js"></script>
+  <script src="../components/room.js"></script>
+  <script src="../components/bingo.js"></script>
+</body>
+</html>

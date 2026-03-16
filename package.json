@@ -1,0 +1,11 @@
+{
+  "name": "ghostroom",
+  "version": "1.0.0",
+  "description": "Anonymous video conferencing platform",
+  "scripts": {
+    "install:all": "npm install && cd backend && npm install",
+    "dev": "cd backend && npm run dev",
+    "start": "cd backend && npm start",
+    "build": "echo 'Frontend is pure HTML/CSS/JS - no build needed'"
+  }
+}
