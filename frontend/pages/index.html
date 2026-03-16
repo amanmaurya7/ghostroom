@@ -1,345 +1,275 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>GhostRoom — Anonymous Video Calls</title>
-  <link rel="stylesheet" href="../styles/base.css" />
-  <link rel="stylesheet" href="../styles/landing.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/base.css"/>
+  <link rel="stylesheet" href="../styles/landing.css"/>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav class="nav">
-    <div class="nav-logo">GhostRoom</div>
-    <div class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-    </div>
-    <button class="btn-ghost" onclick="document.getElementById('create-modal').classList.add('open')">
-      Create Room
-    </button>
-  </nav>
+<nav class="nav">
+  <div class="nav-logo">GhostRoom</div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+  </div>
+  <button class="btn btn-ghost" onclick="openModal('create-modal')">
+    <i data-lucide="plus" style="width:15px;height:15px"></i> Create Room
+  </button>
+</nav>
 
-  <!-- HERO -->
-  <section class="hero">
+<section class="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
     <div class="hero-noise"></div>
-    <div class="hero-orb hero-orb-1"></div>
-    <div class="hero-orb hero-orb-2"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot-live"></span>
+      <span id="rooms-count">0</span> rooms live right now
+    </div>
+    <h1 class="hero-title">Talk to anyone.<br/><span class="grad">Stay nobody.</span></h1>
+    <p class="hero-sub">Anonymous video calls — voice morphing, self-destruct timers, AI silence breakers, and chaos you didn't know you needed.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary btn-lg" onclick="openModal('create-modal')">
+        <i data-lucide="video" style="width:17px;height:17px"></i> Create a Room
+      </button>
+      <button class="btn btn-ghost btn-lg" onclick="openModal('join-modal')">
+        <i data-lucide="log-in" style="width:17px;height:17px"></i> Join with Code
+      </button>
+    </div>
 
-    <div class="hero-content">
-      <div class="badge">
-        <span class="badge-dot"></span>
-        <span id="active-rooms-count">0</span> rooms active right now
+    <div class="preview">
+      <div class="preview-bar">
+        <div class="preview-dots"><span></span><span></span><span></span></div>
+        <div class="preview-code">GHOST·X7K2</div>
+        <div class="preview-live"><span class="dot-live"></span>LIVE</div>
       </div>
-
-      <h1>
-        Talk to anyone.<br/>
-        <span class="gradient-text">Stay nobody.</span>
-      </h1>
-
-      <p class="hero-sub">
-        Anonymous video calls with voice morphing, self-destructing rooms,
-        AI silence breakers, and chaos you didn't know you needed.
-      </p>
-
-      <div class="hero-actions">
-        <button class="btn-primary" onclick="document.getElementById('create-modal').classList.add('open')">
-          Create a Room
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </button>
-        <button class="btn-outline" onclick="document.getElementById('join-modal').classList.add('open')">
-          Join with Code
-        </button>
+      <div class="preview-grid">
+        <div class="pvid pv-purple"><span>SF</span><div class="pvid-label">SilentFox#4821</div></div>
+        <div class="pvid pv-pink"><span>GW</span><div class="pvid-label">GhostWren#0923</div></div>
+        <div class="pvid pv-green"><span>NV</span><div class="pvid-ring"></div><div class="pvid-label">NeonViper#7744</div></div>
+        <div class="pvid pv-amber"><span>CR</span><div class="pvid-label">CosmicRaven#3311</div></div>
+        <div class="pvid pv-blue"><span>PL</span><div class="pvid-label">PhantomLynx#5502</div></div>
+        <div class="pvid empty"><span>+</span></div>
       </div>
-
-      <!-- MINI PREVIEW -->
-      <div class="preview-card">
-        <div class="preview-bar">
-          <div class="preview-dots">
-            <span></span><span></span><span></span>
-          </div>
-          <div class="preview-room-code">GHOST-X7K2</div>
-          <div class="preview-live">
-            <span class="live-dot"></span> LIVE
-          </div>
-        </div>
-        <div class="preview-grid">
-          <div class="preview-vid av-purple">
-            <span>SF</span>
-            <div class="vid-label">SilentFox#4821</div>
-          </div>
-          <div class="preview-vid av-pink">
-            <span>GW</span>
-            <div class="vid-label">GhostWren#0923</div>
-          </div>
-          <div class="preview-vid av-green active-vid">
-            <span>NV</span>
-            <div class="vid-label">NeonViper#7744</div>
-            <div class="speaking-ring"></div>
-          </div>
-          <div class="preview-vid av-amber">
-            <span>CR</span>
-            <div class="vid-label">CosmicRaven#3311</div>
-          </div>
-          <div class="preview-vid av-blue">
-            <span>PL</span>
-            <div class="vid-label">PhantomLynx#5502</div>
-          </div>
-          <div class="preview-vid empty-vid">
-            <span>+</span>
-          </div>
-        </div>
-        <div class="preview-controls">
-          <button class="ctrl muted">🎤</button>
-          <button class="ctrl">📹</button>
-          <button class="ctrl">💬</button>
-          <button class="ctrl active-ctrl">✨</button>
-          <button class="ctrl danger-ctrl">📵</button>
-        </div>
+      <div class="preview-controls">
+        <div class="pctrl red"><i data-lucide="mic-off" style="width:15px;height:15px"></i></div>
+        <div class="pctrl"><i data-lucide="video" style="width:15px;height:15px"></i></div>
+        <div class="pctrl"><i data-lucide="monitor-up" style="width:15px;height:15px"></i></div>
+        <div class="pctrl act"><i data-lucide="wand-2" style="width:15px;height:15px"></i></div>
+        <div class="pctrl"><i data-lucide="message-circle" style="width:15px;height:15px"></i></div>
+        <div class="pctrl red"><i data-lucide="phone-off" style="width:15px;height:15px"></i></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- FEATURES -->
-  <section class="features" id="features">
-    <div class="section-label">What makes it different</div>
-    <h2 class="section-title">Crazy features.<br/>Actually useful.</h2>
-
-    <div class="features-grid">
-      <div class="feat-card feat-large">
-        <div class="feat-icon">👻</div>
-        <h3>Full Anonymity</h3>
-        <p>Auto-generated persona, voice morphing, zero accounts, zero logs. Session ends — you never existed.</p>
-        <div class="feat-tag">Zero tracking</div>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">💣</div>
-        <h3>Reaction Bombs</h3>
-        <p>Hold any reaction and flood the entire screen for 3 seconds. Chaos ensured.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">🤫</div>
-        <h3>Whisper Mode</h3>
-        <p>Click any participant to send a private message only they can see — mid call.</p>
-      </div>
-      <div class="feat-card feat-large">
-        <div class="feat-icon">🤖</div>
-        <h3>AI Silence Breaker</h3>
-        <p>8 seconds of awkward silence? The AI drops a wild conversation starter on everyone's screen. Never be boring again.</p>
-        <div class="feat-demo">
-          <div class="demo-prompt">
-            "Would you rather fight 100 duck-sized horses or 1 horse-sized duck? 🦆"
-          </div>
-        </div>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">⏱️</div>
-        <h3>Self-Destruct Rooms</h3>
-        <p>Set a timer. When it hits zero, the room explodes and all history vanishes forever.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">🎲</div>
-        <h3>Roles Roulette</h3>
-        <p>Randomly assign roles: Moderator, Devil's Advocate, Wildcard, Hype Person.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">📊</div>
-        <h3>Live Vibe Meter</h3>
-        <p>Anonymous 1–5 score visible to all. Watch the room's collective vibe in real time.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">🃏</div>
-        <h3>Call Bingo</h3>
-        <p>Cross off meeting clichés in real time. First to bingo wins bragging rights on screen.</p>
-      </div>
+<section class="features" id="features">
+  <div class="sec-label">What makes it different</div>
+  <h2 class="sec-title">Crazy features.<br/>Actually useful.</h2>
+  <div class="feat-grid">
+    <div class="feat-card feat-wide">
+      <div class="feat-icon">👻</div>
+      <h3>Full Anonymity</h3>
+      <p>Auto-generated personas, real-time voice morphing, zero accounts, zero logs. Session ends — you never existed.</p>
+      <span class="feat-tag">Zero tracking</span>
     </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section class="how-section" id="how">
-    <div class="section-label">Simple by design</div>
-    <h2 class="section-title">Three steps.<br/>No signup ever.</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">01</div>
-        <h3>Create or Join</h3>
-        <p>Generate a room code instantly or enter one from a friend. No account needed.</p>
-      </div>
-      <div class="step-arrow">→</div>
-      <div class="step">
-        <div class="step-num">02</div>
-        <h3>Get Your Persona</h3>
-        <p>You're automatically assigned an anonymous name and avatar. Voice morph is optional.</p>
-      </div>
-      <div class="step-arrow">→</div>
-      <div class="step">
-        <div class="step-num">03</div>
-        <h3>Talk & Chaos</h3>
-        <p>Video, audio, chat, reactions, polls, bingo, silence breakers — all live.</p>
-      </div>
+    <div class="feat-card">
+      <div class="feat-icon">🎙️</div>
+      <h3>Voice Changer</h3>
+      <p>Real Web Audio API pitch shifting. Go Robot, Deep Demon, Chipmunk, or Whisper — live during the call.</p>
     </div>
-  </section>
+    <div class="feat-card">
+      <div class="feat-icon">💣</div>
+      <h3>Reaction Bombs</h3>
+      <p>Hold any reaction and flood everyone's screen for 3 seconds of beautiful chaos.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🎨</div>
+      <h3>Draw on Tiles</h3>
+      <p>Enable draw mode and graffiti directly on any participant's video tile — visible to everyone.</p>
+    </div>
+    <div class="feat-card feat-wide">
+      <div class="feat-icon">🤖</div>
+      <h3>AI Silence Breaker</h3>
+      <p>8 seconds of silence triggers a wild question that drops on everyone's screen. Never be boring again.</p>
+      <div class="feat-demo">"Would you rather fight 100 duck-sized horses or 1 horse-sized duck? 🦆"</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">⏱️</div>
+      <h3>Self-Destruct Rooms</h3>
+      <p>Set a countdown. When it hits zero, the room explodes and all history vanishes forever.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">✨</div>
+      <h3>Confetti Cannon</h3>
+      <p>One button blasts confetti across everyone's screen simultaneously.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🎯</div>
+      <h3>Spotlight Mode</h3>
+      <p>Pin any participant to full-screen for the whole room. Double-click any tile.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🎲</div>
+      <h3>Roles Roulette</h3>
+      <p>Assign everyone a random role: Chaos Agent, Hype Machine, Plot Twister, Devil's Advocate.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📊</div>
+      <h3>Live Vibe Meter</h3>
+      <p>Anonymous 1–5 score visible to everyone. Watch the collective vibe update in real time.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🤫</div>
+      <h3>Whisper Mode</h3>
+      <p>Tap any tile to send a secret message only that person sees. Mid-call spy drama.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">💥</div>
+      <h3>Chaos Mode</h3>
+      <p>Scramble tiles, trigger rainbow flicker, earthquake shake — enabled per room by host.</p>
+    </div>
+  </div>
+</section>
 
-  <!-- CTA -->
-  <section class="cta-section">
-    <div class="cta-orb"></div>
-    <h2>Ready to disappear?</h2>
-    <p>No sign up. No history. Just a room that never existed.</p>
-    <button class="btn-primary btn-large" onclick="document.getElementById('create-modal').classList.add('open')">
-      Create Your Room
+<section class="how" id="how">
+  <div class="sec-label">Simple by design</div>
+  <h2 class="sec-title">Three steps.<br/>No signup. Ever.</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">01</div>
+      <h3>Create or Join</h3>
+      <p>Get a 6-character room code instantly. Share it. No accounts, no email, nothing.</p>
+    </div>
+    <div class="step-arr">→</div>
+    <div class="step">
+      <div class="step-n">02</div>
+      <h3>Get Your Ghost</h3>
+      <p>Auto-assigned an anonymous persona. Optional voice morph so even your voice stays hidden.</p>
+    </div>
+    <div class="step-arr">→</div>
+    <div class="step">
+      <div class="step-n">03</div>
+      <h3>Embrace Chaos</h3>
+      <p>Video, audio, chat, polls, confetti, drawings, silence breakers — all live, all anonymous.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta-orb"></div>
+  <h2>Ready to disappear?</h2>
+  <p>No sign up. No history. Just a room that never existed.</p>
+  <button class="btn btn-primary btn-lg" onclick="openModal('create-modal')">
+    <i data-lucide="ghost" style="width:18px;height:18px"></i> Create Your Room
+  </button>
+</section>
+
+<footer class="foot">
+  <div class="foot-logo">GhostRoom</div>
+  <p>Anonymous by design. Chaotic by choice.</p>
+  <p class="foot-note">Rooms auto-delete · No data stored · No accounts</p>
+</footer>
+
+<!-- CREATE MODAL -->
+<div class="modal-overlay" id="create-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('create-modal')"><i data-lucide="x" style="width:13px;height:13px"></i></button>
+    <h2>Create a Room</h2>
+    <p class="modal-sub">You'll get a random anonymous identity on join.</p>
+    <label>Room Name (optional)</label>
+    <input class="input" id="room-name" type="text" placeholder="Friday Chaos Session" maxlength="40"/>
+    <label>Self-Destruct Timer</label>
+    <select class="input" id="room-dur">
+      <option value="">No limit</option>
+      <option value="15">15 minutes</option>
+      <option value="30">30 minutes</option>
+      <option value="60">1 hour</option>
+      <option value="120">2 hours</option>
+    </select>
+    <label>Max Participants</label>
+    <select class="input" id="room-max">
+      <option value="4">4 people</option>
+      <option value="8">8 people</option>
+      <option value="12" selected>12 people</option>
+    </select>
+    <div class="toggle-row">
+      <div class="info"><span>AI Silence Breaker</span><small>Fires prompts after 8s silence</small></div>
+      <label class="toggle"><input type="checkbox" id="silence-on" checked/><span class="toggle-track"></span></label>
+    </div>
+    <div class="toggle-row">
+      <div class="info"><span>Chaos Mode</span><small>Enables chaos button for all</small></div>
+      <label class="toggle"><input type="checkbox" id="chaos-on"/><span class="toggle-track"></span></label>
+    </div>
+    <button class="btn btn-primary btn-full" style="margin-top:18px" onclick="createRoom()">
+      <i data-lucide="rocket" style="width:15px;height:15px"></i> Create Room
     </button>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="footer-logo">GhostRoom</div>
-    <p>Anonymous by design. Chaotic by choice.</p>
-    <p class="footer-note">Rooms auto-delete. No data stored. No accounts.</p>
-  </footer>
-
-  <!-- CREATE MODAL -->
-  <div class="modal-overlay" id="create-modal">
-    <div class="modal">
-      <button class="modal-close" onclick="document.getElementById('create-modal').classList.remove('open')">✕</button>
-      <h2>Create a Room</h2>
-      <p class="modal-sub">You'll get a random anonymous identity on join.</p>
-
-      <label>Room Name (optional)</label>
-      <input type="text" id="room-name" placeholder="e.g. Friday Hangout" maxlength="40" />
-
-      <label>Self-Destruct Timer</label>
-      <select id="room-duration">
-        <option value="">No limit</option>
-        <option value="15">15 minutes</option>
-        <option value="30">30 minutes</option>
-        <option value="60">1 hour</option>
-        <option value="120">2 hours</option>
-      </select>
-
-      <label>Max Participants</label>
-      <select id="room-max">
-        <option value="4">4 people</option>
-        <option value="8">8 people</option>
-        <option value="12" selected>12 people</option>
-      </select>
-
-      <div class="toggle-row">
-        <div>
-          <span>AI Silence Breaker</span>
-          <small>Drops prompts after 8s of silence</small>
-        </div>
-        <label class="toggle">
-          <input type="checkbox" id="silence-breaker" checked />
-          <span class="toggle-slider"></span>
-        </label>
-      </div>
-
-      <div class="toggle-row">
-        <div>
-          <span>Chaos Mode</span>
-          <small>Enables the chaos button for all</small>
-        </div>
-        <label class="toggle">
-          <input type="checkbox" id="chaos-mode" />
-          <span class="toggle-slider"></span>
-        </label>
-      </div>
-
-      <button class="btn-primary btn-full" onclick="createRoom()">
-        Create Room →
-      </button>
-    </div>
   </div>
+</div>
 
-  <!-- JOIN MODAL -->
-  <div class="modal-overlay" id="join-modal">
-    <div class="modal">
-      <button class="modal-close" onclick="document.getElementById('join-modal').classList.remove('open')">✕</button>
-      <h2>Join a Room</h2>
-      <p class="modal-sub">Enter the 6-character room code.</p>
-
-      <label>Room Code</label>
-      <input type="text" id="join-code" placeholder="e.g. X7K2AB" maxlength="6"
-        oninput="this.value = this.value.toUpperCase()"
-        onkeydown="if(event.key==='Enter') joinRoom()" />
-
-      <div id="join-error" class="error-msg" style="display:none"></div>
-
-      <button class="btn-primary btn-full" onclick="joinRoom()">
-        Join Room →
-      </button>
-    </div>
+<!-- JOIN MODAL -->
+<div class="modal-overlay" id="join-modal">
+  <div class="modal modal-sm">
+    <button class="modal-close" onclick="closeModal('join-modal')"><i data-lucide="x" style="width:13px;height:13px"></i></button>
+    <h2>Join a Room</h2>
+    <p class="modal-sub">Enter the 6-character room code.</p>
+    <label>Room Code</label>
+    <input class="input" id="join-code" type="text" placeholder="X7K2AB" maxlength="6"
+      style="font-family:var(--mono);letter-spacing:3px;font-size:18px;text-align:center;text-transform:uppercase"
+      oninput="this.value=this.value.toUpperCase()"
+      onkeydown="if(event.key==='Enter')joinRoom()"/>
+    <div class="err" id="join-err" style="display:none"></div>
+    <button class="btn btn-primary btn-full" style="margin-top:14px" onclick="joinRoom()">
+      <i data-lucide="log-in" style="width:15px;height:15px"></i> Join Room
+    </button>
   </div>
+</div>
 
-  <script>
-    // Fetch active rooms count
-    async function loadStats() {
-      try {
-        const res = await fetch('/api/rooms');
-        const data = await res.json();
-        document.getElementById('active-rooms-count').textContent = data.activeRooms || 0;
-      } catch(e) {}
-    }
-    loadStats();
-    setInterval(loadStats, 30000);
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+lucide.createIcons();
 
-    async function createRoom() {
-      const name = document.getElementById('room-name').value.trim();
-      const duration = document.getElementById('room-duration').value;
-      const maxParticipants = document.getElementById('room-max').value;
-      const silenceBreaker = document.getElementById('silence-breaker').checked;
-      const chaosMode = document.getElementById('chaos-mode').checked;
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
 
-      try {
-        const res = await fetch('/api/rooms/create', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, duration, maxParticipants, silenceBreaker, chaosMode })
-        });
-        const data = await res.json();
-        if (data.success) {
-          window.location.href = `/pages/room.html?code=${data.room.code}`;
-        }
-      } catch(e) {
-        alert('Failed to create room. Is the server running?');
-      }
-    }
+async function loadStats(){
+  try{const r=await fetch('/api/rooms');const d=await r.json();document.getElementById('rooms-count').textContent=d.activeRooms||0;}catch(e){}
+}
+loadStats(); setInterval(loadStats,30000);
 
-    async function joinRoom() {
-      const code = document.getElementById('join-code').value.trim().toUpperCase();
-      const errEl = document.getElementById('join-error');
-      errEl.style.display = 'none';
+async function createRoom(){
+  try{
+    const res=await fetch('/api/rooms/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      name:document.getElementById('room-name').value.trim(),
+      duration:document.getElementById('room-dur').value,
+      maxParticipants:document.getElementById('room-max').value,
+      silenceBreaker:document.getElementById('silence-on').checked,
+      chaosMode:document.getElementById('chaos-on').checked
+    })});
+    const d=await res.json();
+    if(d.success) window.location.href='/pages/room.html?code='+d.room.code;
+  }catch(e){alert('Failed to create room. Is the server running?');}
+}
 
-      if (code.length < 4) {
-        errEl.textContent = 'Please enter a valid room code.';
-        errEl.style.display = 'block';
-        return;
-      }
-
-      try {
-        const res = await fetch(`/api/rooms/${code}`);
-        const data = await res.json();
-        if (data.success) {
-          window.location.href = `/pages/room.html?code=${code}`;
-        } else {
-          errEl.textContent = 'Room not found. Check the code and try again.';
-          errEl.style.display = 'block';
-        }
-      } catch(e) {
-        errEl.textContent = 'Could not connect to server.';
-        errEl.style.display = 'block';
-      }
-    }
-
-    // Close modals on overlay click
-    document.querySelectorAll('.modal-overlay').forEach(overlay => {
-      overlay.addEventListener('click', e => {
-        if (e.target === overlay) overlay.classList.remove('open');
-      });
-    });
-  </script>
+async function joinRoom(){
+  const code=document.getElementById('join-code').value.trim().toUpperCase();
+  const err=document.getElementById('join-err');
+  err.style.display='none';
+  if(code.length<4){err.textContent='Please enter a valid room code.';err.style.display='block';return;}
+  try{
+    const r=await fetch('/api/rooms/'+code);
+    const d=await r.json();
+    if(d.success) window.location.href='/pages/room.html?code='+code;
+    else{err.textContent='Room not found. Check the code.';err.style.display='block';}
+  }catch(e){err.textContent='Cannot connect to server.';err.style.display='block';}
+}
+</script>
 </body>
 </html>
